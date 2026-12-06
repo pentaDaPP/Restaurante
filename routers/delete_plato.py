@@ -20,9 +20,12 @@ def eliminar_plato(id : str , api_key : str = Depends(verificar_api_key)):
         raise HTTPException(status_code=404,detail="el plato no se encuentra")
 
     #eliminar de cloudinary
+    
     if plato_id.get("imagen_id"):
         cloudinary.uploader.destroy(plato_id["imagen_id"])
-        
+    
+            
+    
     #eliminar plato de mongodb
     resultado = db["platos"].delete_one({"_id" : ObjectId(id)})
     

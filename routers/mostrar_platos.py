@@ -1,7 +1,6 @@
 from fastapi import APIRouter
 from db.cliente import db
 from db.schemas.plato import plato_schema
-from db.models.producto import Product
 from bson import ObjectId
 
 router = APIRouter(prefix="/mostrar_platos",
@@ -31,7 +30,7 @@ async def all_categorias():
             lista.append(item["categoria"])
         
     return lista
-    
+
 
 def search_categoria(categoria:str) -> list[dict]:
     platos_bd = db["platos"].find({"categoria" : categoria})

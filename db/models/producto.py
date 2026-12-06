@@ -6,6 +6,6 @@ class Product(BaseModel):
     name : str
     precio : float
     categoria : str
-    imagen : str
+    imagen : str 
     imagen_id : str | None = None
     descripcion : str

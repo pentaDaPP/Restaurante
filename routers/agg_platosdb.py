@@ -26,11 +26,15 @@ async def agg_plato(
     if(type(search_plato(nombre))) == Product:
         raise HTTPException(status_code=404,detail="el plato ya se encuentra")
     else:
-        
-        resultado = cloudinary.uploader.upload(imagen.file) 
-        url_imagen = resultado["secure_url"]
-        imagen_id = resultado["public_id"]
-        
+        try:
+            resultado = cloudinary.uploader.upload(imagen.file) 
+            url_imagen = resultado["secure_url"]
+            imagen_id = resultado["public_id"]
+        except:
+                url_imagen = "/static/img/space.jpg"
+                imagen_id = "1"
+                
+                
         product_dict = {
                     "name" : nombre,
                     "precio" : precio,

@@ -6,7 +6,7 @@ def verificar_api_key(
     x_api_key: str = Header(...)
 ):
     #load_dotenv()
-    api_key_correcta = os.getenv("API_KEY")
+    api_key_correcta = os.getenv("ADMIN_API_KEY")
 
     if not api_key_correcta:
         raise HTTPException(
