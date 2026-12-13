@@ -4,9 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Encuentro | Bar - Cafetería</title>
-    <meta name="description" content="El Encuentro - Bar y cafetería. Desayunos, comida casera, bebidas y postres.">
+    <meta name="theme-color" content="#214f3b">
+    <title>El Encuentro | Bar y Cafetería en Campo Elías, Mérida</title>
+    <meta name="description" content="Visita El Encuentro, bar y cafetería en Campo Elías, Mérida. Disfruta desayunos, almuerzos, bebidas y comida casera. Consulta el menú y contáctanos para hacer tu pedido.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    {% if site_url %}<link rel="canonical" href="{{ site_url }}/">{% endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_VE">
+    <meta property="og:site_name" content="El Encuentro">
+    <meta property="og:title" content="El Encuentro | Bar y Cafetería en Campo Elías, Mérida">
+    <meta property="og:description" content="Desayunos, almuerzos, bebidas y comida casera en Campo Elías, Mérida.">
+    {% if site_url %}<meta property="og:url" content="{{ site_url }}/">
+    <meta property="og:image" content="{{ site_url }}/static/img/space.jpg">{% endif %}
+    <link rel="preload" as="image" href="/static/img/hero.jpg" fetchpriority="high">
     <link rel="stylesheet" href="/static/css/index2.css">
+    <script type="application/ld+json">
+    {{ {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "El Encuentro",
+      "description": "Bar y cafetería con desayunos, almuerzos, bebidas y comida casera.",
+      "servesCuisine": "Comida casera",
+      "telephone": "+5353325673",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ave Bolívar casa #11, Sector El Cristo",
+        "addressLocality": "Campo Elías",
+        "addressRegion": "Mérida",
+        "addressCountry": "VE"
+      },
+      "openingHours": "Mo-Su 06:00-22:00"
+    } | tojson }}
+    </script>
 </head>
 
 <body>
@@ -62,7 +91,7 @@
 
             <!-- BOTÓN WHATSAPP -->
 
-            <a href="#" class="whatsapp-button">
+            <a href="https://wa.me/+5353325673" class="whatsapp-button"  target="_blank" rel="noopener">
                 Pedir por WhatsApp
             </a>
 
@@ -118,7 +147,7 @@
 
                 <div class="hero-buttons">
 
-                    <a href="#">
+                    <a href="https://wa.me/+5353325673" target="_blank" rel="noopener">
                         Pedir por WhatsApp
                     </a>
 
@@ -133,7 +162,7 @@
 
             <div class="hero-image">
 
-                <img src="/static/img/hero.jpg" alt="Comida casera de El Encuentro">
+                <img src="/static/img/hero.jpg" alt="Comida casera de El Encuentro" width="800" height="600" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
             </div>
 
@@ -257,7 +286,7 @@
 
                 <article>
 
-                    <img src="/static/img/desayunos.jpg" alt="Desayunos">
+                    <img src="/static/img/desayunos.jpg" alt="Desayunos de El Encuentro" width="600" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
                     <h3>
                         Desayunos
@@ -276,7 +305,7 @@
 
                 <article>
 
-                    <img src="/static/img/almuerzos.jpg" alt="Almuerzos">
+                    <img src="/static/img/almuerzos.jpg" alt="Almuerzos de El Encuentro" width="600" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
                     <h3>
                         Almuerzos
@@ -295,7 +324,7 @@
 
                 <article>
 
-                    <img src="/static/img/bebidas.jpg" alt="Bebidas">
+                    <img src="/static/img/bebidas.jpg" alt="Bebidas de El Encuentro" width="600" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
                     <h3>
                         Bebidas
@@ -314,7 +343,7 @@
 
                 <article>
 
-                    <img src="/static/img/postres.jpg" alt="Postres">
+                    <img src="/static/img/postres.jpg" alt="Postres de El Encuentro" width="600" height="400" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
                     <h3>
                         Postres
@@ -413,7 +442,7 @@
 
             <div class="about-image">
 
-                <img src="/static/img/restaurante.jpg" alt="Interior de El Encuentro">
+                <img src="/static/img/restaurante.jpg" alt="Interior de El Encuentro" width="800" height="600" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
             </div>
 
@@ -514,7 +543,7 @@
 
                     <div class="customer">
 
-                        <img src="/static/img/cliente-1.jpg" alt="Cliente">
+                        <img src="/static/img/cliente-1.jpg" alt="Cliente de El Encuentro" width="96" height="96" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
                         <div>
 
@@ -548,7 +577,7 @@
 
                     <div class="customer">
 
-                        <img src="/static/img/cliente-2.jpg" alt="Cliente">
+                        <img src="/static/img/cliente-2.jpg" alt="Cliente de El Encuentro" width="96" height="96" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
                         <div>
 
@@ -583,7 +612,7 @@
 
                     <div class="customer">
 
-                        <img src="/static/img/cliente-3.jpg" alt="Cliente">
+                        <img src="/static/img/cliente-3.jpg" alt="Cliente de El Encuentro" width="96" height="96" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/static/img/space.jpg'">
 
                         <div>
 
@@ -720,7 +749,7 @@
 
 
             <div>
-                <a href="#">
+                <a href="https://wa.me/+5353325673" target="_blank" rel="noopener">
                     WhatsApp
                 </a>
 
@@ -833,7 +862,7 @@
 <script id="categorias-data" type="application/json">
             {{categorias | tojson}}
     </script>
-    <script src="js/index2.js"></script>
+    <script src="/js/index2.js" defer></script>
 </body>
 
 </html>

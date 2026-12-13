@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 from db.cliente import db
 from db.schemas.plato import plato_schema
+from db.models.producto import Product
 from bson import ObjectId
 
 router = APIRouter(prefix="/mostrar_platos",

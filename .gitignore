@@ -3,3 +3,7 @@ __pycache__/
 .env
 venv/
 .vercel
+
+# Variables y secretos locales
+.env*
+!.env.example

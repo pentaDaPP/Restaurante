@@ -25,7 +25,7 @@ async function cargarPlatos() {
 
     try {
 
-        const respuesta = await fetch("/mostrar_platos");
+        const respuesta = await fetch("/mostrar_platos/");
 
         if (!respuesta.ok) {
             throw new Error("No se pudieron cargar los platos");
@@ -144,7 +144,11 @@ function crearTarjetaPlato(plato) {
 
     imagen.src = obtenerRutaImagen(plato.imagen);
 
-    imagen.alt = plato.nombre || "Plato";
+    imagen.alt = plato.nombre || plato.name || "Plato de nuestra carta";
+    imagen.loading = "lazy";
+    imagen.decoding = "async";
+    imagen.width = 600;
+    imagen.height = 400;
 
 
     // Imagen alternativa si falla
@@ -165,7 +169,7 @@ function crearTarjetaPlato(plato) {
     const nombre = document.createElement("h3");
 
     nombre.textContent =
-        plato.name || "Sin nombre";
+        plato.nombre || plato.name || "Sin nombre";
 
 
     // Descripción
