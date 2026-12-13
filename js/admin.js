@@ -178,52 +178,66 @@
     document.getElementById("listaPlatos");
 
 
-    lista.innerHTML = "";
+    lista.replaceChildren();
 
 
     platos.forEach(plato => {
 
+        const contenedor = document.createElement("div");
 
-        lista.innerHTML += `
+        const imagen = document.createElement("img");
+        imagen.src = rutaImagenSegura(plato.imagen);
+        imagen.alt = String(plato.name || "Plato");
+        imagen.width = 100;
 
-        <div>
+        const nombre = document.createElement("h3");
+        nombre.textContent = plato.name || "Sin nombre";
 
+        const categoria = document.createElement("p");
+        categoria.textContent = plato.categoria || "Sin categoría";
 
-            <img 
-            src="${plato.imagen}"
-            width="100"
-            >
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.textContent = "🗑 Eliminar";
+        boton.addEventListener("click", function () {
+            eliminarPlato(plato.id);
+        });
 
+        contenedor.appendChild(imagen);
+        contenedor.appendChild(nombre);
+        contenedor.appendChild(categoria);
+        contenedor.appendChild(boton);
 
-            <h3>
-            ${plato.name}
-            </h3>
-
-
-            <p>
-            ${plato.categoria}
-            </p>
-
-
-            <button
-            onclick="eliminarPlato('${plato.id}')"
-            >
-
-            🗑 Eliminar
-
-            </button>
-
-
-        </div>
-
-        <hr>
-
-
-        `;
-
+        lista.appendChild(contenedor);
+        lista.appendChild(document.createElement("hr"));
 
     });
 
+}
+
+function rutaImagenSegura(valor){
+
+    if(typeof valor !== "string"){
+
+        return "/static/img/space.jpg";
+
+    }
+
+    const ruta = valor.trim();
+
+    if(/^https?:\/\//i.test(ruta)){
+
+        return ruta;
+
+    }
+
+    if(ruta.startsWith("/") && !ruta.startsWith("//")){
+
+        return ruta;
+
+    }
+
+    return "/static/img/space.jpg";
 }
 
         async function cargarPlatos() {
@@ -238,6 +252,14 @@
     }
 
     async function eliminarPlato(id){
+
+    if(!/^[0-9a-f]{24}$/i.test(String(id))){
+
+        alert("Plato no válido");
+
+        return;
+
+    }
 
     console.log("Eliminando:", id);
 
@@ -299,7 +321,7 @@
 }
 
         function mostrarEliminar(){
-            document.getElementById("zonaEliminar").style.display = "block";
+            document.getElementById("zonaEliminar").hidden = false;
             cargarPlatos();
         }
 
@@ -663,4 +685,35 @@
 
             console.log(archivo);
 });
+
+        /*
+        =====================================================
+        CONECTAR BOTONES
+        Sin onclick en el HTML: asi funciona la CSP estricta
+        =====================================================
+        */
+        document
+            .getElementById("btnAutorizar")
+            .addEventListener("click", autorizarAdministrador);
+
+        document
+            .getElementById("btnAgregar")
+            .addEventListener("click", mostrarFormularioAgregar);
+
+        document
+            .getElementById("btnEliminar")
+            .addEventListener("click", mostrarEliminar);
+
+        document
+            .getElementById("btnGuardar")
+            .addEventListener("click", agregarPlato);
+
+        document
+            .getElementById("apiKey")
+            .addEventListener("keydown", function (evento) {
+                if(evento.key === "Enter"){
+                    evento.preventDefault();
+                    autorizarAdministrador();
+                }
+            });
 

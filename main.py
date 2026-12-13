@@ -33,7 +33,41 @@ if not SECRET_KEY or len(SECRET_KEY) < 32:
         "configúrala en .env (local) o en las variables de entorno de Vercel."
     )
 
-app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY)
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SECRET_KEY,
+    session_cookie="restaurante_sesion",
+    max_age=60 * 60 * 24,
+    same_site="lax",
+    https_only=bool(os.environ.get("VERCEL")),
+)
+
+# Cabeceras de seguridad (CSP estricta: no hay scripts ni estilos inline)
+CSP = (
+    "default-src 'self'; "
+    "img-src 'self' data: https://res.cloudinary.com; "
+    "script-src 'self'; "
+    "style-src 'self'; "
+    "font-src 'self'; "
+    "connect-src 'self'; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'; "
+    "frame-ancestors 'none'; "
+    "upgrade-insecure-requests"
+)
+
+
+@app.middleware("http")
+async def cabeceras_seguridad(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = CSP
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    return response
+
 
 
 

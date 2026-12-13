@@ -7,6 +7,42 @@ let categoriaActual = "Todos";
 
 
 /* =========================================================
+   IMAGEN DE RESPALDO
+   Sustituye los antiguos onerror del HTML (CSP estricta)
+========================================================= */
+
+const IMAGEN_RESPALDO = "/static/img/space.jpg";
+
+document.addEventListener("error", function (evento) {
+
+    const objetivo = evento.target;
+
+    if (objetivo && objetivo.tagName === "IMG") {
+
+        objetivo.onerror = null;
+
+        if (!objetivo.src.endsWith(IMAGEN_RESPALDO)) {
+
+            objetivo.src = IMAGEN_RESPALDO;
+
+        }
+
+    }
+
+}, true);
+
+document.querySelectorAll("img").forEach(function (imagen) {
+
+    if (imagen.complete && imagen.naturalWidth === 0) {
+
+        imagen.src = IMAGEN_RESPALDO;
+
+    }
+
+});
+
+
+/* =========================================================
    ELEMENTOS DEL HTML
 ========================================================= */
 
@@ -154,7 +190,8 @@ function crearTarjetaPlato(plato) {
     // Imagen alternativa si falla
     imagen.onerror = function () {
 
-        this.src = "/static/img/plato-placeholder.jpg";
+        this.onerror = null;
+        this.src = "/static/img/space.jpg";
 
     };
 
@@ -233,7 +270,10 @@ function obtenerRutaImagen(imagen) {
 
 
     // Ya tiene una ruta
-    if (imagen.startsWith("/")) {
+    if (
+        imagen.startsWith("/") &&
+        !imagen.startsWith("//")
+    ) {
 
         return imagen;
 
@@ -241,7 +281,7 @@ function obtenerRutaImagen(imagen) {
 
 
     // Solo tenemos el nombre del archivo
-    return `/static/img/${imagen}`;
+    return `/static/img/${encodeURIComponent(imagen)}`;
 }
 
 
@@ -312,16 +352,25 @@ function renderFiltros() {
     ];
 
     // Crear el botón Todos y los botones de categorías
-    filtros.innerHTML = `
-        <button type="button" class="active" data-cat="Todos">
-            Todos
-        </button>
-        ${categoriasDisponibles.map(categoria => `
-            <button type="button" data-cat="${categoria}">
-                ${categoria}
-            </button>
-        `).join("")}
-    `;
+    // (con DOM, no innerHTML: evita XSS si una categoría trae HTML)
+    filtros.replaceChildren();
+
+    const botonTodos = document.createElement("button");
+    botonTodos.type = "button";
+    botonTodos.classList.add("active");
+    botonTodos.dataset.cat = "Todos";
+    botonTodos.textContent = "Todos";
+    filtros.appendChild(botonTodos);
+
+    categoriasDisponibles.forEach(categoria => {
+
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.dataset.cat = categoria;
+        boton.textContent = categoria;
+        filtros.appendChild(boton);
+
+    });
 
     // Activar los filtros
     filtros.querySelectorAll("button").forEach(boton => {

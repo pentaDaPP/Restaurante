@@ -70,7 +70,6 @@
                 <button
                     class="autorizar"
                     id="btnAutorizar"
-                    onclick="autorizarAdministrador()"
                 >
                     Autorizar
                 </button>
@@ -110,7 +109,6 @@
                     class="agregar"
                     id="btnAgregar"
                     disabled
-                    onclick="mostrarFormularioAgregar()"
                 >
                     Agregar
                 </button>
@@ -161,11 +159,10 @@
                     class="eliminar"
                     id="btnEliminar"
                     disabled
-                    onclick="mostrarEliminar()"
                 >
                     Eliminar
                 </button>
-                <div id="zonaEliminar" style="display: none;">
+                <div id="zonaEliminar" hidden>
                     <h3>selecciona el plato a eliminar</h3>
                     <div id="listaPlatos"></div>
                 </div>
@@ -228,7 +225,6 @@
                     class="agregar"
                     id="btnGuardar"
                     disabled
-                    onclick="agregarPlato()"
                 >
                     💾 Guardar plato
                 </button>
@@ -249,7 +245,7 @@
          JAVASCRIPT
     ========================== -->
 
-    <script src="js/admin.js"></script>
+    <script src="/js/admin.js"></script>
 
 
 </body>
