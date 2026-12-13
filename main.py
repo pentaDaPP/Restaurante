@@ -26,7 +26,13 @@ app.mount("/js" , StaticFiles(directory="js"),name="js")
 templates = Jinja2Templates(directory="templates")
 
 # Clave secreta para sesiones
-SECRET_KEY = os.environ.get("SECRET_KEY", "mi_clave_secreta_cambiar")
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY or len(SECRET_KEY) < 32:
+    raise RuntimeError(
+        "SECRET_KEY no está definida o es demasiado corta (mínimo 32 caracteres). "
+        "configúrala en .env (local) o en las variables de entorno de Vercel."
+    )
+
 app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY)
 
 
