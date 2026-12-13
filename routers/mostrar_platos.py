@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from db.cliente import db
 from db.schemas.plato import plato_schema
 from db.models.producto import Product
-from bson import ObjectId
+from db.utils import parse_object_id
 
 router = APIRouter(prefix="/mostrar_platos",
                    tags=["mostrar_platos"],
@@ -48,7 +48,7 @@ async def all_platos():
     return resultado
 
 def obtener_plato_por_id(plato_id : str):
-    plato = db["platos"].find_one({"_id" : ObjectId(plato_id)})
+    plato = db["platos"].find_one({"_id" : parse_object_id(plato_id)})
     if plato:
         plato["id"] = str(plato["_id"])
     return plato

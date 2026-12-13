@@ -1,7 +1,7 @@
 from fastapi import APIRouter,Depends,HTTPException
 from db.auth import verificar_api_key
 from db.cliente import db
-from bson import ObjectId
+from db.utils import parse_object_id
 import cloudinary.uploader
 
 
@@ -14,7 +14,7 @@ router = APIRouter(
 
 @router.delete("/{id}",status_code=200)
 def eliminar_plato(id : str , api_key : str = Depends(verificar_api_key)):
-    plato_id = db["platos"].find_one({"_id" : ObjectId(id)})
+    plato_id = db["platos"].find_one({"_id" : parse_object_id(id)})
     
     if not plato_id:
         raise HTTPException(status_code=404,detail="el plato no se encuentra")
@@ -27,7 +27,7 @@ def eliminar_plato(id : str , api_key : str = Depends(verificar_api_key)):
             
     
     #eliminar plato de mongodb
-    resultado = db["platos"].delete_one({"_id" : ObjectId(id)})
+    resultado = db["platos"].delete_one({"_id" : parse_object_id(id)})
     
     if resultado.deleted_count ==0:
         raise HTTPException(status_code=500,detail="No se pudo eliminar el plato")
