@@ -680,85 +680,6 @@ nav a:hover {
 
 
 /* =========================================================
-   OPINIONES
-========================================================= */
-
-#opiniones {
-    padding-top: 90px;
-    padding-bottom: 90px;
-
-    background: var(--crema);
-}
-
-.testimonials {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 25px;
-}
-
-.testimonials article {
-    padding: 30px;
-
-    background: var(--blanco);
-
-    border-radius: var(--radio);
-
-    border: 1px solid var(--borde);
-
-    box-shadow: var(--sombra);
-}
-
-.customer {
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    margin-bottom: 20px;
-}
-
-.customer img {
-    width: 50px;
-    height: 50px;
-
-    border-radius: 50%;
-}
-
-.customer h3 {
-    color: var(--verde);
-
-    font-size: 15px;
-}
-
-.customer p {
-    color: #d29b32;
-
-    letter-spacing: 2px;
-
-    font-size: 12px;
-}
-
-.testimonials article > p {
-    color: var(--texto-suave);
-
-    font-size: 14px;
-
-    margin-bottom: 15px;
-}
-
-.testimonials article > span {
-    color: var(--verde);
-
-    font-size: 12px;
-
-    font-weight: 700;
-}
-
-
-/* =========================================================
    UBICACIÓN
 ========================================================= */
 
@@ -954,10 +875,6 @@ footer {
     .about-benefits {
         grid-column: 1 / -1;
     }
-
-    .testimonials {
-        grid-template-columns: 1fr 1fr;
-    }
 }
 
 
@@ -1072,13 +989,6 @@ footer {
 
     .about-image img {
         height: 350px;
-    }
-
-
-    /* OPINIONES */
-
-    .testimonials {
-        grid-template-columns: 1fr;
     }
 
 
