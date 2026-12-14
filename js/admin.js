@@ -1,4 +1,4 @@
-
+﻿
 
         /*
         =====================================================
@@ -219,7 +219,7 @@ function rutaImagenSegura(valor){
 
     if(typeof valor !== "string"){
 
-        return "/static/img/space.jpg";
+        return "/static/img/placeholder.jpg";
 
     }
 
@@ -237,7 +237,7 @@ function rutaImagenSegura(valor){
 
     }
 
-    return "/static/img/space.jpg";
+    return "/static/img/placeholder.jpg";
 }
 
         async function cargarPlatos() {

@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    VARIABLES
 ========================================================= */
 
@@ -11,21 +11,35 @@ let categoriaActual = "Todos";
    Sustituye los antiguos onerror del HTML (CSP estricta)
 ========================================================= */
 
-const IMAGEN_RESPALDO = "/static/img/space.jpg";
+const IMAGEN_RESPALDO = "/static/img/placeholder.jpg";
 
 document.addEventListener("error", function (evento) {
 
     const objetivo = evento.target;
 
-    if (objetivo && objetivo.tagName === "IMG") {
+    if (!objetivo || objetivo.tagName !== "IMG") {
 
-        objetivo.onerror = null;
+        return;
 
-        if (!objetivo.src.endsWith(IMAGEN_RESPALDO)) {
+    }
 
-            objetivo.src = IMAGEN_RESPALDO;
+    // Si la version optimizada de Cloudinary falla, probamos la original
+    const original = objetivo.dataset.original;
 
-        }
+    if (original && objetivo.src !== original) {
+
+        delete objetivo.dataset.original;
+        objetivo.src = original;
+
+        return;
+
+    }
+
+    objetivo.onerror = null;
+
+    if (!objetivo.src.endsWith(IMAGEN_RESPALDO)) {
+
+        objetivo.src = IMAGEN_RESPALDO;
 
     }
 
@@ -178,22 +192,23 @@ function crearTarjetaPlato(plato) {
     // Crear imagen
     const imagen = document.createElement("img");
 
-    imagen.src = obtenerRutaImagen(plato.imagen);
+    const rutaOriginal = obtenerRutaImagen(plato.imagen);
+    const rutaOptimizada = optimizarCloudinary(rutaOriginal);
+
+    if (rutaOptimizada !== rutaOriginal) {
+
+        // Si la optimizacion da error, el listener global reintenta la original
+        imagen.dataset.original = rutaOriginal;
+
+    }
+
+    imagen.src = rutaOptimizada;
 
     imagen.alt = plato.nombre || plato.name || "Plato de nuestra carta";
     imagen.loading = "lazy";
     imagen.decoding = "async";
     imagen.width = 600;
     imagen.height = 400;
-
-
-    // Imagen alternativa si falla
-    imagen.onerror = function () {
-
-        this.onerror = null;
-        this.src = "/static/img/space.jpg";
-
-    };
 
 
     // Contenedor del contenido
@@ -253,7 +268,7 @@ function obtenerRutaImagen(imagen) {
     // No existe imagen
     if (!imagen) {
 
-        return "/static/img/plato-placeholder.jpg";
+        return "/static/img/placeholder.jpg";
 
     }
 
@@ -282,6 +297,39 @@ function obtenerRutaImagen(imagen) {
 
     // Solo tenemos el nombre del archivo
     return `/static/img/${encodeURIComponent(imagen)}`;
+}
+
+
+/* =========================================================
+   OPTIMIZAR IMAGENES DE CLOUDINARY
+   f_auto  -> el navegador recibe WebP/AVIF si lo soporta
+   q_auto  -> compresion automatica de calidad
+   w_600   -> ancho maximo que necesita la tarjeta
+========================================================= */
+
+function optimizarCloudinary(url) {
+
+    // Solo tocamos imagenes servidas por Cloudinary
+    if (!url.includes("/res.cloudinary.com/") || !url.includes("/upload/")) {
+
+        return url;
+
+    }
+
+    // Si ya trae transformaciones, no la tocamos
+    const resto = url.split("/upload/")[1] || "";
+
+    if (/^[a-z]{1,4}_/.test(resto)) {
+
+        return url;
+
+    }
+
+    return url.replace(
+        "/upload/",
+        "/upload/f_auto,q_auto,w_600/"
+    );
+
 }
 
 

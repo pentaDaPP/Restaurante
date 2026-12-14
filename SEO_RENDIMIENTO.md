@@ -10,6 +10,25 @@
 - El renderizado ahora recibe `SITE_URL` desde el entorno, con la URL de la solicitud como fallback.
 - Retirado `.env` del ZIP porque contenía credenciales. Se incluye `.env.example` sin secretos.
 
+## Imágenes: estado actual
+
+Las fotos reales (portada, categorías, interior y clientes) todavía no existen en el
+repositorio. Para que la web no muestre imágenes rotas se generaron marcadores de marca:
+
+| Archivo | Uso |
+| --- | --- |
+| `static/img/placeholder.jpg` | Portada (con el nombre del local) |
+| `static/img/placeholder-foto.jpg` | Tarjetas de categoría, sección "Nosotros" y clientes |
+| `static/img/og-image.jpg` | Vista previa al compartir el enlace (1200×630) |
+| `static/img/favicon.ico`, `favicon-32.png`, `favicon-180.png` | Icono de la pestaña y del móvil |
+
+**Cómo poner las fotos reales:** sube la foto a Cloudinary, copia su URL y sustituye
+el `src` correspondiente en `templates/index2.html`. Las rutas automáticas de
+Cloudinary (`f_auto,q_auto,w_600`) se aplican solas desde `js/index2.js`, así que la
+imagen llega ya comprimida y en WebP/AVIF.
+
+Para volver a generar los marcadores: `python tools/generar_assets.py` (requiere Pillow).
+
 ## Antes de desplegar
 1. Crea un archivo `.env` local a partir de `.env.example` y rellena las credenciales. No publiques ese archivo.
 2. Cambia las credenciales que estaban guardadas en el `.env` antiguo, ya que el archivo original contenía secretos reales y deben considerarse expuestos. En particular, rota la contraseña/usuario de MongoDB, claves de Cloudinary, claves API y `SECRET_KEY`.

@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Request, HTTPException , Depends, Header, status
-from fastapi.responses import HTMLResponse, PlainTextResponse, Response
+from fastapi.responses import HTMLResponse, PlainTextResponse, Response, FileResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from routers import agg_platosdb, mostrar_platos, update_plato, carrito,auth, cloudinary_config, delete_plato
@@ -58,6 +58,16 @@ CSP = (
 )
 
 
+# Politica de cache de los archivos estaticos
+# Sin hash en la URL no conviene "immutable" eterno: las imagenes duran 7 dias,
+# el CSS 1 dia y el JS 1 hora (asi un arreglo llega rapido a los navegadores).
+CACHE_ESTATICOS = (
+    ("/static/img/", "public, max-age=604800, stale-while-revalidate=86400"),
+    ("/static/css/", "public, max-age=86400, stale-while-revalidate=86400"),
+    ("/js/", "public, max-age=3600, must-revalidate"),
+)
+
+
 @app.middleware("http")
 async def cabeceras_seguridad(request: Request, call_next):
     response = await call_next(request)
@@ -66,7 +76,23 @@ async def cabeceras_seguridad(request: Request, call_next):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+
+    ruta = request.url.path
+    for prefijo, politica in CACHE_ESTATICOS:
+        if ruta.startswith(prefijo):
+            response.headers["Cache-Control"] = politica
+            break
+
     return response
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    return FileResponse(
+        "static/img/favicon.ico",
+        media_type="image/x-icon",
+        headers={"Cache-Control": "public, max-age=604800"},
+    )
 
 
 
